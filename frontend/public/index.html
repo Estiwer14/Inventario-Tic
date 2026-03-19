@@ -1,0 +1,148 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Define el tipo de documento HTML5 -->
+    <meta charset="utf-8" />
+
+    <!-- Hace que la página sea responsive en celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Color del tema para navegadores móviles -->
+    <meta name="theme-color" content="#000000" />
+
+    <!-- Descripción de la página (SEO) -->
+    <meta name="description" content="Fullstack Web Application" />
+
+    <!-- Optimiza la conexión para cargar fuentes de Google más rápido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Importa la fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
+
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Inventario TI</title>
+
+    <!--
+    Script para evitar un error específico del navegador llamado DataCloneError.
+    Si ocurre ese error relacionado con PerformanceServerTiming,
+    se bloquea para que no rompa la aplicación.
+    -->
+    <script>
+        window.addEventListener("error", function (e) {
+            if (
+                e.error instanceof DOMException &&
+                e.error.name === "DataCloneError" &&
+                e.message &&
+                e.message.includes("PerformanceServerTiming")
+            ) {
+                e.stopImmediatePropagation();
+                e.preventDefault();
+            }
+        }, true);
+    </script>
+
+</head>
+
+<body>
+
+    <!--
+    Mensaje que aparece si el usuario tiene JavaScript desactivado
+    -->
+    <noscript>
+        You need to enable JavaScript to run this app.
+    </noscript>
+
+    <!--
+    Contenedor principal donde se renderiza la aplicación.
+    Frameworks como React o Vue insertan aquí toda la interfaz.
+    -->
+    <div id="root"></div>
+
+    <!--
+    SCRIPT DE ANALÍTICA
+    Este código carga PostHog, una herramienta que permite
+    rastrear uso de la aplicación, eventos, errores y sesiones.
+    -->
+
+    <script>
+        (function (t, e) {
+            var o, n, p, r;
+            if (!e.__SV) {
+                window.posthog = e;
+                e._i = [];
+
+                e.init = function (i, s, a) {
+
+                    function g(t, e) {
+                        var o = e.split(".");
+                        if (o.length == 2) {
+                            t = t[o[0]];
+                            e = o[1];
+                        }
+
+                        t[e] = function () {
+                            t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                        };
+                    }
+
+                    p = t.createElement("script");
+                    p.type = "text/javascript";
+                    p.crossOrigin = "anonymous";
+                    p.async = true;
+
+                    p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js";
+
+                    r = t.getElementsByTagName("script")[0];
+                    r.parentNode.insertBefore(p, r);
+
+                    var u = e;
+
+                    if (a !== undefined) {
+                        u = e[a] = [];
+                    } else {
+                        a = "posthog";
+                    }
+
+                    u.people = u.people || [];
+
+                    o = "capture identify register unregister getFeatureFlag".split(" ");
+
+                    for (n = 0; n < o.length; n++) {
+                        g(u, o[n]);
+                    }
+
+                    e._i.push([i, s, a]);
+                };
+
+                e.__SV = 1;
+            }
+
+        })(document, window.posthog || []);
+
+        /*
+        Inicialización de PostHog
+        - Clave pública del proyecto
+        - Host del servidor de analítica
+        - Configuración de grabación de sesiones
+        */
+
+        posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
+            api_host: "https://us.i.posthog.com",
+
+            // Solo crea perfiles cuando el usuario está identificado
+            person_profiles: "identified_only",
+
+            // Configuración de grabación de sesiones
+            session_recording: {
+                recordCrossOriginIframes: true,
+                capturePerformance: false
+            }
+        });
+
+    </script>
+
+</body>
+</html>

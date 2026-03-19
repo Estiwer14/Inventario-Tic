@@ -1,0 +1,129 @@
+SISTEMA DE INVENTARIO DIGITAL DE EQUIPOS TIC
+=============================================
+
+ARCHIVOS Y CARPETAS IMPORTANTES
+================================
+
+📁 RAÍZ DEL PROYECTO
+├── README.md                    ⭐ Documentación completa (LEER PRIMERO)
+├── INICIO_RAPIDO.md            ⭐ Guía rápida de instalación
+├── ARCHIVOS_PROYECTO.txt        📄 Este archivo
+├── iniciar.bat                  🚀 Script para iniciar en Windows
+└── iniciar.sh                   🚀 Script para iniciar en Linux/Mac
+
+
+📁 BACKEND (Python + FastAPI + SQLite)
+├── backend/
+│   ├── server.py                🔧 Servidor principal de la API
+│   ├── requirements.txt         📦 Dependencias Python
+│   ├── .env                     ⚙️  Variables de configuración
+│   ├── inventory.db             💾 Base de datos SQLite (se crea automáticamente)
+│   ├── backups/                 💾 Carpeta de respaldos (se crea automáticamente)
+│   └── venv/                    📦 Entorno virtual Python (se crea en instalación)
+
+
+📁 FRONTEND (React)
+├── frontend/
+│   ├── src/
+│   │   ├── App.js               🎨 Aplicación principal
+│   │   ├── App.css              🎨 Estilos globales
+│   │   ├── pages/
+│   │   │   └── Dashboard.js     📊 Página principal del inventario
+│   │   └── components/
+│   │       ├── Sidebar.js       📑 Barra lateral con menú
+│   │       ├── Header.js        📑 Encabezado con búsqueda y filtros
+│   │       ├── StatsCards.js    📊 Tarjetas de estadísticas
+│   │       ├── EquiposTable.js  📋 Tabla de equipos
+│   │       ├── AddEquipoDialog.js      ➕ Diálogo agregar equipo
+│   │       ├── EditEquipoDialog.js     ✏️  Diálogo editar equipo
+│   │       ├── ImportDialog.js         📥 Diálogo importar Excel
+│   │       └── DeleteConfirmDialog.js  🗑️  Diálogo confirmar eliminación
+│   ├── package.json             📦 Dependencias Node.js
+│   ├── .env                     ⚙️  Variables de configuración
+│   └── node_modules/            📦 Módulos instalados (se crea en instalación)
+
+
+CONFIGURACIÓN IMPORTANTE
+========================
+
+1. Backend (.env):
+   - CORS_ORIGINS="*"
+   - La BD SQLite se crea automáticamente en: backend/inventory.db
+
+2. Frontend (.env):
+   - REACT_APP_BACKEND_URL=http://localhost:8001
+   (⚠️ IMPORTANTE: Cambiar si usas otra IP/puerto)
+
+
+ARCHIVOS QUE SE CREAN AUTOMÁTICAMENTE
+======================================
+
+✅ backend/inventory.db          - Base de datos principal
+✅ backend/backups/*.db          - Respaldos de la base de datos
+✅ backend/venv/                 - Entorno virtual Python
+✅ frontend/node_modules/        - Módulos de Node.js
+
+
+COMANDOS ÚTILES
+===============
+
+🚀 INICIAR SISTEMA:
+   Windows: doble click en iniciar.bat
+   Linux/Mac: ./iniciar.sh
+
+📦 INSTALAR BACKEND:
+   cd backend
+   python -m venv venv
+   venv\Scripts\activate (Windows) o source venv/bin/activate (Linux/Mac)
+   pip install -r requirements.txt
+
+📦 INSTALAR FRONTEND:
+   cd frontend
+   yarn install
+
+🔧 EJECUTAR BACKEND (manual):
+   cd backend
+   venv\Scripts\activate (Windows) o source venv/bin/activate (Linux/Mac)
+   uvicorn server:app --host 0.0.0.0 --port 8001 --reload
+
+🔧 EJECUTAR FRONTEND (manual):
+   cd frontend
+   yarn start
+
+💾 UBICACIÓN DE RESPALDOS:
+   backend/backups/inventory_backup_YYYYMMDD_HHMMSS.db
+
+
+URLS DE ACCESO
+==============
+
+🌐 Frontend:  http://localhost:3000
+🔌 Backend:   http://localhost:8001
+📊 API Docs:  http://localhost:8001/docs
+
+
+TECNOLOGÍAS UTILIZADAS
+======================
+
+Backend:
+- Python 3.11+
+- FastAPI (Framework web)
+- SQLite (Base de datos)
+- aiosqlite (Driver async)
+- openpyxl (Manejo de Excel)
+
+Frontend:
+- React 19
+- Shadcn/UI (Componentes)
+- XLSX (Lectura/escritura Excel)
+- Axios (HTTP client)
+- Sonner (Notificaciones)
+
+
+SOPORTE
+=======
+
+📖 Documentación completa: README.md
+⚡ Inicio rápido: INICIO_RAPIDO.md
+🐛 Problemas comunes: Ver sección "Solución de Problemas" en README.md
+

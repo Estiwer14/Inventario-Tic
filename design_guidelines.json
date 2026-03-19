@@ -1,0 +1,161 @@
+{
+  "identity": {
+    "persona": "E1",
+    "philosophy": "Fusion over Imitation. Emotion First. Content is King.",
+    "anti_patterns": [
+      "Purple/Teal for CTA",
+      "Inter everywhere",
+      "Center-Everything Disease",
+      "Gradient Overload",
+      "Generic AI Slop"
+    ]
+  },
+  "theme": {
+    "mode": "light",
+    "archetype": "Swiss & High-Contrast",
+    "vibe": "Objective, Rigid, Functional, Institutional Tech",
+    "description": "A clean, data-dense interface inspired by Swiss design principles. High contrast, strict grids, and purposeful use of color."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "JetBrains Mono, monospace",
+      "body": "IBM Plex Sans, sans-serif",
+      "data": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl font-bold tracking-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-2xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm font-medium text-muted-foreground",
+      "label": "text-xs font-bold uppercase tracking-widest text-muted-foreground"
+    },
+    "rules": [
+      "Use JetBrains Mono for all headings, serial numbers, and data metrics.",
+      "Use IBM Plex Sans for body text and UI labels.",
+      "Headings must be tight (tracking-tight).",
+      "Labels must be uppercase and wide (tracking-widest)."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": "#FFFFFF",
+      "foreground": "#0F172A",
+      "card": "#FFFFFF",
+      "card_foreground": "#0F172A",
+      "popover": "#FFFFFF",
+      "popover_foreground": "#0F172A",
+      "primary": "#4F46E5",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F1F5F9",
+      "secondary_foreground": "#0F172A",
+      "muted": "#F8FAFC",
+      "muted_foreground": "#64748B",
+      "accent": "#F97316",
+      "accent_foreground": "#FFFFFF",
+      "destructive": "#EF4444",
+      "destructive_foreground": "#FFFFFF",
+      "border": "#E2E8F0",
+      "input": "#E2E8F0",
+      "ring": "#4F46E5"
+    },
+    "usage": {
+      "primary": "Main actions (Save, Add), Active states",
+      "accent": "Critical alerts, Highlights, 'New' badges",
+      "background": "Main app background (Stark White)",
+      "muted": "Sidebar background, Table headers",
+      "border": "Structural division (1px solid)"
+    },
+    "forbidden": [
+      "#7351B7",
+      "#1B93A4"
+    ]
+  },
+  "layout": {
+    "grid_system": "Bento Grid (Mode B: High Density)",
+    "spacing": {
+      "container_padding": "p-8 md:p-12",
+      "element_gap": "gap-6",
+      "internal_padding": "p-6"
+    },
+    "structure": {
+      "sidebar": "Fixed left, w-64, border-r border-border bg-muted/30",
+      "header": "Sticky top, h-16, border-b border-border bg-background/80 backdrop-blur-md",
+      "main": "flex-1 overflow-y-auto bg-background"
+    },
+    "rules": [
+      "Mobile-First: Start with grid-cols-1.",
+      "Desktop: Use grid-cols-4 for dashboards.",
+      "Every pixel must be utilized. Use h-full on children.",
+      "No jagged bottoms in grid layouts."
+    ]
+  },
+  "components": {
+    "card": {
+      "style": "Flat, 1px border (border-border), no shadow, rounded-lg",
+      "hover": "hover:border-primary/50 transition-colors duration-200"
+    },
+    "button": {
+      "style": "Sharp or slightly rounded (rounded-md), font-medium",
+      "variants": {
+        "default": "bg-primary text-primary-foreground hover:bg-primary/90",
+        "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        "ghost": "hover:bg-accent hover:text-accent-foreground"
+      }
+    },
+    "input": {
+      "style": "rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+    },
+    "table": {
+      "style": "w-full caption-bottom text-sm",
+      "header": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "row": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+    },
+    "badge": {
+      "style": "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle noise overlay on sidebar or empty states.",
+    "borders": "Grid Borders: Expose the skeleton. Make the grid visible.",
+    "shadows": "Minimalist. Use shadows only for floating elements (modals, dropdowns).",
+    "glassmorphism": "Use for sticky headers: bg-white/70 backdrop-blur-xl border-b border-white/20."
+  },
+  "motion": {
+    "type": "Professional & Snappy",
+    "transitions": "transition-all duration-200 ease-out",
+    "hover_effects": "Slight lift (-translate-y-0.5) for interactive cards.",
+    "loading": "Skeleton loaders (animate-pulse) matching the grid structure."
+  },
+  "accessibility": {
+    "contrast": "Ensure 4.5:1 contrast ratio for normal text.",
+    "focus_states": "Visible focus rings (ring-2 ring-primary) for keyboard navigation.",
+    "aria": "Use aria-labels for icon-only buttons.",
+    "reduced_motion": "Respect prefers-reduced-motion."
+  },
+  "media": {
+    "image_urls": {
+      "login_background": "https://images.unsplash.com/photo-1764437358284-4721473936f8?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "empty_state": "https://images.unsplash.com/photo-1715331998698-09378555bd0f?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "placeholder_equipment": "https://images.unsplash.com/photo-1739582656946-8e19004070c6?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": "Lucide React (default). Use consistent stroke width (1.5px or 2px)."
+  },
+  "instructions_to_main_agent": [
+    "Implement the 'Swiss & High-Contrast' theme strictly.",
+    "Use 'JetBrains Mono' for all data-heavy elements (serials, counts, dates).",
+    "Ensure the dashboard grid is dense and informative (Mode B).",
+    "Do not use gradients for backgrounds; rely on solid colors and borders.",
+    "Use the provided image URLs for the login screen and empty states.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Prioritize functionality and clarity over decoration."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'AI slop' aesthetics.",
+    "Create depth through z-index and subtle borders, not heavy shadows.",
+    "Do not apply universal transitions (transition: all).",
+    "Do not center-align the main app container.",
+    "Use Sonner for toasts.",
+    "Use named exports for components and default exports for pages."
+  ]
+}
